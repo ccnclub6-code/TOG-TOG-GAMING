@@ -259,7 +259,15 @@
     </div>
   </div>
 </section>
-
+<div id="playerModal" style="display:none; position:fixed; inset:0; background:#000b; z-index:999; align-items:center; justify-content:center;">
+  <div style="background:#162235; padding:25px; margin:20px; border-radius:15px; width:90%; color:white;">
+    <h2>Enter Player ID</h2>
+    <p id="selectedPackage"></p>
+    <input id="playerIdInput" type="text" placeholder="Your Player ID" style="width:100%; padding:12px; box-sizing:border-box;">
+    <button onclick="confirmPlayerId()">Continue</button>
+    <button onclick="cancelPlayerModal()">Cancel</button>
+  </div>
+</div>
   <div class="notice" id="support">
     <h3>📢 Important Notice</h3>
     <p>
@@ -291,10 +299,27 @@
     game === "freefire" ? "block" : "none";
 } 
 function selectPackage(packageName) {
-const playerId = prompt("Enter your Player ID:");
-if (playerId) {
-  alert("Package: " + packageName + "\nPlayer ID: " + playerId);
-                        }
+  document.getElementById("selectedPackage").innerText = packageName;
+  document.getElementById("playerIdInput").value = "";
+  document.getElementById("playerModal").style.display = "flex";
+}
+
+function confirmPlayerId() {
+  const playerId = document.getElementById("playerIdInput").value.trim();
+
+  if (!playerId) {
+    alert("Please enter your Player ID!");
+    return;
+  }
+
+  alert("Package: " + document.getElementById("selectedPackage").innerText +
+    "\nPlayer ID: " + playerId);
+
+  document.getElementById("playerModal").style.display = "none";
+}
+
+function cancelPlayerModal() {
+  document.getElementById("playerModal").style.display = "none";
 }
      
     function selectGame(game) {
