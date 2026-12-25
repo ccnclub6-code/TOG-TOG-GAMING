@@ -223,33 +223,35 @@
   <div id="pubgPackages" style="display:none;">
     <h2> PUBG UC Packages</h2>
     <div class="products">
-      <div class="product">30 UC</div>
-      <div class="product">60 UC</div>
-      <div class="product">120 UC</div>
-      <div class="product">180 UC</div>
-      <div class="product">325 UC</div>
-      <div class="product">385 UC</div>
-      <div class="product">660 UC</div>
-      <div class="product">985 UC</div>
-      <div class="product">1800 UC</div>
-      <div class="product">3850 UC</div>
-      <div class="product">8100 UC</div>
-      <div class="product">12000 UC</div>
+<div class="product" onclick="selectPackage('30 UC')">30 UC</div>
+<div class="product" onclick="selectPackage('60 UC')">60 UC</div>
+<div class="product" onclick="selectPackage('120 UC')">120 UC</div>
+<div class="product" onclick="selectPackage('180 UC')">180 UC</div>
+<div class="product" onclick="selectPackage('325 UC')">325 UC</div>
+<div class="product" onclick="selectPackage('385 UC')">385 UC</div>
+<div class="product" onclick="selectPackage('660 UC')">660 UC</div>
+<div class="product" onclick="selectPackage('985 UC')">985 UC</div>
+<div class="product" onclick="selectPackage('1800 UC')">1800 UC</div>
+<div class="product" onclick="selectPackage('3850 UC')">3850 UC</div>
+<div class="product" onclick="selectPackage('8100 UC')">8100 UC</div>
+<div class="product" onclick="selectPackage('12000 UC')">12000 UC</div>
     </div>
   </div>
 
   <div id="freefirePackages" style="display:none;">
     <h2>Free Fire Diamond Packages</h2>
     <div class="products">
-      <div class="product">25 Diamonds</div>
-      <div class="product">50 Diamonds</div>
-      <div class="product">100 Diamonds</div>
-      <div class="product">210 Diamonds</div>
-      <div class="product">310 Diamonds</div>
-      <div class="product">520 Diamonds</div>
-      <div class="product">1060 Diamonds</div>
-      <div class="product">2180 Diamonds</div>
-      <div class="product">5600 Diamonds</div>
+      
+<div class="product" onclick="selectPackage('25 Diamonds')">25 Diamonds</div>
+<div class="product" onclick="selectPackage('50 Diamonds')">50 Diamonds</div>
+<div class="product" onclick="selectPackage('100 Diamonds')">100 Diamonds</div>
+<div class="product" onclick="selectPackage('210 Diamonds')">210 Diamonds</div>
+<div class="product" onclick="selectPackage('310 Diamonds')">310 Diamonds</div>
+<div class="product" onclick="selectPackage('520 Diamonds')">520 Diamonds</div>
+<div class="product" onclick="selectPackage('1060 Diamonds')">1060 Diamonds</div>
+<div class="product" onclick="selectPackage('2180 Diamonds')">2180 Diamonds</div>
+<div class="product" onclick="selectPackage('5600 Diamonds')">5600 Diamonds</div>
+
     </div>
   </div>
 </section>
@@ -283,7 +285,12 @@
 
   document.getElementById("freefirePackages").style.display =
     game === "freefire" ? "block" : "none";
-    } function selectGame(game) {
+} 
+function selectPackage(packageName) {
+  alert("You selected " + packageName);
+}
+     
+    function selectGame(game) {
       alert(game + " selected! More features coming soon.");
     }
   </script>
