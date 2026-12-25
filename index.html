@@ -287,7 +287,10 @@
     game === "freefire" ? "block" : "none";
 } 
 function selectPackage(packageName) {
-  alert("You selected " + packageName);
+const playerId = prompt("Enter your Player ID:");
+if (playerId) {
+  alert("Package: " + packageName + "\nPlayer ID: " + playerId);
+                        }
 }
      
     function selectGame(game) {
