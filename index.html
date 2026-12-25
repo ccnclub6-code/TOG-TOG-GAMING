@@ -201,6 +201,59 @@
     </div>
   </section>
 
+<section class="section" id="packages">
+  <h2>🎮 Game Top-Up Packages</h2>
+
+  <div class="products">
+    <div class="product">
+      <h3>PUBG Mobile UC</h3>
+      <button onclick="showPackages('pubg')">
+        PUBG Packages
+      </button>
+    </div>
+
+    <div class="product">
+      <h3>Free Fire Diamonds</h3>
+      <button onclick="showPackages('freefire')">
+        Free Fire Packages
+      </button>
+    </div>
+  </div>
+
+  <div id="pubgPackages" style="display:none;">
+    <h2> PUBG UC Packages</h2>
+    <div class="products">
+      <div class="product">30 UC</div>
+      <div class="product">60 UC</div>
+      <div class="product">120 UC</div>
+      <div class="product">180 UC</div>
+      <div class="product">325 UC</div>
+      <div class="product">385 UC</div>
+      <div class="product">660 UC</div>
+      <div class="product">985 UC</div>
+      <div class="product">1800 UC</div>
+      <div class="product">3850 UC</div>
+      <div class="product">8100 UC</div>
+      <div class="product">12000 UC</div>
+    </div>
+  </div>
+
+  <div id="freefirePackages" style="display:none;">
+    <h2>Free Fire Diamond Packages</h2>
+    <div class="products">
+      <div class="product">25 Diamonds</div>
+      <div class="product">50 Diamonds</div>
+      <div class="product">100 Diamonds</div>
+      <div class="product">210 Diamonds</div>
+      <div class="product">310 Diamonds</div>
+      <div class="product">520 Diamonds</div>
+      <div class="product">1060 Diamonds</div>
+      <div class="product">2180 Diamonds</div>
+      <div class="product">5600 Diamonds</div>
+    </div>
+  </div>
+</section>
+
   <div class="notice" id="support">
     <h3>📢 Important Notice</h3>
     <p>
@@ -224,7 +277,13 @@
       });
     }
 
-    function selectGame(game) {
+   function showPackages(game) {
+  document.getElementById("pubgPackages").style.display =
+    game === "pubg" ? "block" : "none";
+
+  document.getElementById("freefirePackages").style.display =
+    game === "freefire" ? "block" : "none";
+    } function selectGame(game) {
       alert(game + " selected! More features coming soon.");
     }
   </script>
