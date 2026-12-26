@@ -110,7 +110,12 @@ function render(){
         <p>Player ID: ${o.playerId}</p>
         <p>Package: ${o.packageName}</p>
         <p>Amount: ৳${o.amount}</p>
-        <p>${o.status}</p>
+        <p>Status: ${o.status}</p>
+<select onchange="updateOrderStatus('${o.id}',this.value)">
+<option value="Pending" ${o.status==="Pending"?"selected":""}>Pending</option>
+<option value="Processing" ${o.status==="Processing"?"selected":""}>Processing</option>
+<option value="Delivered" ${o.status==="Delivered"?"selected":""}>Delivered</option>
+</select>
         <button onclick="deleteOrder('${o.id}')">
           Delete Order
         </button>
@@ -127,6 +132,16 @@ function deleteOrder(id) {
       location.reload();
     })
     .catch(error => alert("সমস্যা: " + error.message));
+  }
+  function updateOrderStatus(id,status){
+  db.collection("orders").doc(id).update({
+    status: status
+  }).then(()=>{
+    alert("অর্ডারের স্ট্যাটাস আপডেট হয়েছে");
+    render();
+  }).catch(error=>{
+    alert("সমস্যা: "+error.message);
+  });
   }
 function adminLogin(){
   const email = document.getElementById("adminEmail").value.trim();
