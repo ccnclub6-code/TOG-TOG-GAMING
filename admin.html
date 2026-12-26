@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOG-TOG GAMING Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131c;color:white;font-family:Arial,sans-serif;padding:18px}
+header{background:#20283a;padding:20px;border-radius:14px}
+h1{color:#ffc400;font-size:23px}
+.card{background:#20283a;padding:17px;border-radius:12px;margin-top:15px}
+input,select,button{width:100%;padding:13px;margin-top:10px;border:0;border-radius:8px;font-size:15px}
+input,select{background:#30394c;color:white}
+button{background:#ffc400;color:#111;font-weight:bold}
+.status{color:#ffc400}
+small{color:#b8c1d1}
+</style>
+</head>
+<body>
+<header>
+<h1>TOG-TOG GAMING</h1>
+<p>ADMIN DASHBOARD</p>
+<small>Manual Order Management</small>
+</header>
+
+<div class="card">
+<h3>অর্ডার ম্যানেজমেন্ট</h3>
+<p>নতুন অর্ডার এখানে যোগ করে পরিচালনা করা যাবে।</p>
+<input id="customer" placeholder="Customer Name">
+<select id="game">
+<option>PUBG Mobile UC</option>
+<option>Free Fire Diamond</option>
+</select>
+<input id="player" placeholder="Player ID">
+<input id="package" placeholder="Package Name">
+<input id="amount" type="number" placeholder="Amount (BDT)">
+<button onclick="addOrder()">অর্ডার যোগ করুন</button>
+</div>
+
+<div class="card">
+<h3>অর্ডারের তালিকা</h3>
+<div id="orders">এখনো কোনো অর্ডার নেই।</div>
+</div>
+
+<script>
+let orders=[];
+function addOrder(){
+const customer=document.getElementById('customer').value.trim();
+const player=document.getElementById('player').value.trim();
+const game=document.getElementById('game').value;
+const pack=document.getElementById('package').value.trim();
+const amount=document.getElementById('amount').value;
+if(!customer||!player||!pack||!amount){
+alert('সব তথ্য পূরণ করুন');
+return;
+}
+orders.push({customer,player,game,pack,amount,status:'Pending'});
+render();
+}
+function render(){
+document.getElementById('orders').innerHTML=orders.map((o,i)=>
+`<div class="card">
+<b>${o.customer}</b><p>${o.game}</p>
+<p>Player ID: ${o.player}</p>
+<p>Package: ${o.pack}</p>
+<p>Amount: ৳${o.amount}</p>
+<p class="status">${o.status}</p>
+<select onchange="orders[${i}].status=this.value">
+<option>Pending</option>
+<option>Processing</option>
+<option>Delivered</option>
+</select>
+</div>`).join('');
+}
+</script>
+</body>
+</html>
