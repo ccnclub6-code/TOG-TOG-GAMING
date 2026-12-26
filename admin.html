@@ -33,7 +33,7 @@ small{color:#b8c1d1}
   <p id="loginMessage"></p>
 </div>
   
-<div class="card">
+<div class="card" id="adminPanel" style="display:none">
 <h3>অর্ডার ম্যানেজমেন্ট</h3>
 <p>নতুন অর্ডার এখানে যোগ করে পরিচালনা করা যাবে।</p>
 <input id="customer" placeholder="Customer Name">
@@ -45,13 +45,13 @@ small{color:#b8c1d1}
 <input id="package" placeholder="Package Name">
 <input id="amount" type="number" placeholder="Amount (BDT)">
 <button onclick="addOrder()">অর্ডার যোগ করুন</button>
-</div>
+
 
 <div class="card">
 <h3>অর্ডারের তালিকা</h3>
 <div id="orders">এখনো কোনো অর্ডার নেই।</div>
 </div>
-
+</div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
