@@ -105,10 +105,10 @@ function render(){
     document.getElementById("orders").innerHTML =
     orders.map((o,i)=>`
       <div class="card">
-        <b>${o.customerName}</b>
+        <b>${o.customerName || o.customer || "নাম নেই"}</b>
         <p>${o.game}</p>
-        <p>Player ID: ${o.playerId}</p>
-        <p>Package: ${o.packageName}</p>
+        <p>Player ID: ${o.playerId || o.player || "নেই"}</p>
+        <p>Package: ${o.packageName || o.pack || "নেই"}</p>
         <p>Amount: ৳${o.amount}</p>
         <p>Status: ${o.status}</p>
 <select onchange="updateOrderStatus('${o.id}',this.value)">
