@@ -96,21 +96,38 @@ db.collection("orders").add({
   render();
 }
 function render(){
-document.getElementById('orders').innerHTML=orders.map((o,i)=>
-`<div class="card">
-<b>${o.customer}</b><p>${o.game}</p>
-<p>Player ID: ${o.player}</p>
-<p>Package: ${o.pack}</p>
-<p>Amount: ৳${o.amount}</p>
-<p class="status">${o.status}</p>
-<select onchange="orders[${i}].status=this.value">
-<option>Pending</option>
-<option>Processing</option>
-<option>Delivered</option>
-</select>
-</div>`).join('');
-}
+  db.collection("orders").get().then(snapshot=>{
+    orders = snapshot.docs.map(doc=>({
+      ...doc.data(),
+      id: doc.id
+    }));
 
+    document.getElementById("orders").innerHTML =
+    orders.map((o,i)=>`
+      <div class="card">
+        <b>${o.customerName}</b>
+        <p>${o.game}</p>
+        <p>Player ID: ${o.playerId}</p>
+        <p>Package: ${o.packageName}</p>
+        <p>Amount: ৳${o.amount}</p>
+        <p>${o.status}</p>
+        <button onclick="deleteOrder('${o.id}')">
+          Delete Order
+        </button>
+      </div>
+    `).join("");
+  }).catch(error=>alert(error.message));
+}
+function deleteOrder(id) {
+  if (!confirm("এই অর্ডারটি ডিলিট করতে চাও?")) return;
+
+  db.collection("orders").doc(id).delete()
+    .then(() => {
+      alert("অর্ডার ডিলিট হয়েছে");
+      location.reload();
+    })
+    .catch(error => alert("সমস্যা: " + error.message));
+  }
 function adminLogin(){
   const email = document.getElementById("adminEmail").value.trim();
   const password = document.getElementById("adminPassword").value;
@@ -118,7 +135,7 @@ function adminLogin(){
   firebase.auth().signInWithEmailAndPassword(email,password)
   .then(()=>{
     document.getElementById("loginBox").style.display="none";
-    document.getElementById("adminPanel").style.display="block";
+    document.getElementById("adminPanel").style.display="block";render();
     document.getElementById("loginMessage").innerText="";
   })
   .catch(error=>{
