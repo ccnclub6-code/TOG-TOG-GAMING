@@ -25,6 +25,14 @@ small{color:#b8c1d1}
 <small>Manual Order Management</small>
 </header>
 
+<div class="card" id="loginBox">
+  <h3>Admin Login</h3>
+  <input id="adminEmail" type="email" placeholder="Admin Email">
+  <input id="adminPassword" type="password" placeholder="Admin Password">
+  <button onclick="adminLogin()">Login</button>
+  <p id="loginMessage"></p>
+</div>
+  
 <div class="card">
 <h3>অর্ডার ম্যানেজমেন্ট</h3>
 <p>নতুন অর্ডার এখানে যোগ করে পরিচালনা করা যাবে।</p>
@@ -44,6 +52,10 @@ small{color:#b8c1d1}
 <div id="orders">এখনো কোনো অর্ডার নেই।</div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  
 <script>
   const firebaseConfig = {
   apiKey: "AIzaSyBW-lfqnK4Zprs2i5tJSxEBwKBPMQEnHUY",
@@ -53,7 +65,11 @@ small{color:#b8c1d1}
   messagingSenderId: "139192145912",
   appId: "1:139192145912:web:a30f7cf32b3f0d8f5b280d"
 };
-let orders=[];
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+  
+  let orders=[];
 function addOrder(){
 const customer=document.getElementById('customer').value.trim();
 const player=document.getElementById('player').value.trim();
@@ -65,7 +81,20 @@ alert('সব তথ্য পূরণ করুন');
 return;
 }
 orders.push({customer,player,game,pack,amount,status:'Pending'});
-render();
+
+db.collection("orders").add({
+  customerName: customer,
+  playerId: player,
+  game: game,
+  packageName: pack,
+  amount: Number(amount),
+  status: "Pending",
+  createdAt: firebase.firestore.FieldValue.serverTimestamp()
+}).catch(function(error) {
+  alert("অর্ডার সেভ হয়নি: " + error.message);
+});
+  
+  render();
 }
 function render(){
 document.getElementById('orders').innerHTML=orders.map((o,i)=>
@@ -82,6 +111,7 @@ document.getElementById('orders').innerHTML=orders.map((o,i)=>
 </select>
 </div>`).join('');
 }
+
 </script>
 </body>
 </html>
