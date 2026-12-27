@@ -303,7 +303,14 @@
     <p>© 2026 TOG-TOG GAMING</p>
   </footer>
 
-  <script>
+ <section id="adminPanel" style="padding:20px; background:#111a2c; color:white;">
+  <h2>TOG-TOG Admin Panel</h2>
+  <input id="adminEmail" type="email" placeholder="Admin Email">
+  <input id="adminPassword" type="password" placeholder="Admin Password">
+  <button onclick="adminLogin()">Login</button>
+  <button onclick="adminLogout()">Logout</button>
+  <div id="adminOrders"></div>
+ </section> <script>
     function goToTopup() {
       document.getElementById("topup").scrollIntoView({
         behavior: "smooth"
@@ -349,7 +356,8 @@ function cancelPlayerModal() {
 <script type="module">
   // Import the functions you need from the SDKs you need
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+  import { getFirestore, collection, addDoc, serverTimestamp, getDocs, updateDoc, doc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
   // https://firebase.google.com/docs/web/setup#available-libraries
 
   // Your web app's Firebase configuration
@@ -365,7 +373,25 @@ function cancelPlayerModal() {
   // Initialize Firebase
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
+  const auth = getAuth(app);
   window.submitOrder = async function () {
+    window.adminLogin = async function () {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    alert("Admin login successful!");
+  } catch (error) {
+    alert("Login failed: " + error.message);
+  }
+};
+
+window.adminLogout = async function () {
+  await signOut(auth);
+  document.getElementById("adminOrders").innerHTML = "";
+  alert("Logged out successfully!");
+};
   const paymentMethod = document.getElementById("paymentMethod").value;
   const senderName = document.getElementById("senderName").value.trim();
   const senderNumber = document.getElementById("senderNumber").value.trim();
