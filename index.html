@@ -374,8 +374,7 @@ function cancelPlayerModal() {
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
   const auth = getAuth(app);
-  window.submitOrder = async function () {
-    window.adminLogin = async function () {
+ window.adminLogin = async function () {
   const email = document.getElementById("adminEmail").value.trim();
   const password = document.getElementById("adminPassword").value;
 
@@ -391,7 +390,8 @@ window.adminLogout = async function () {
   await signOut(auth);
   document.getElementById("adminOrders").innerHTML = "";
   alert("Logged out successfully!");
-};
+}; window.submitOrder = async function () {
+    
   const paymentMethod = document.getElementById("paymentMethod").value;
   const senderName = document.getElementById("senderName").value.trim();
   const senderNumber = document.getElementById("senderNumber").value.trim();
