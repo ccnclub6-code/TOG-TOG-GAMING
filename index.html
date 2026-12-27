@@ -390,7 +390,70 @@ window.adminLogout = async function () {
   await signOut(auth);
   document.getElementById("adminOrders").innerHTML = "";
   alert("Logged out successfully!");
-}; window.submitOrder = async function () {
+}; 
+ window.loadOrders = async function () {
+  const box = document.getElementById("adminOrders");
+  box.textContent = "Loading orders...";
+
+  try {
+    const snapshot = await getDocs(collection(db, "orders"));
+    box.innerHTML = "";
+
+    if (snapshot.empty) {
+      box.textContent = "No orders found.";
+      return;
+    }
+
+    snapshot.forEach((orderDoc) => {
+      const data = orderDoc.data();
+      const card = document.createElement("div");
+      card.style.cssText = "background:#1b2940;padding:15px;margin:12px 0;border-radius:8px;color:white;";
+
+      const details = document.createElement("pre");
+      details.style.whiteSpace = "pre-wrap";
+      details.textContent =
+        "Customer: " + (data.customerName || data.senderName || "") +
+        "\nGame: " + (data.game || "") +
+        "\nPlayer ID: " + (data.playerId || "") +
+        "\nPackage: " + (data.packageName || "") +
+        "\nAmount: ৳" + (data.amount || 0) +
+        "\nPayment: " + (data.paymentMethod || "") +
+        "\nSender: " + (data.senderNumber || "") +
+        "\nTransaction ID: " + (data.transactionId || "") +
+        "\nStatus: " + (data.status || "Pending");
+
+      card.appendChild(details);
+
+      if (data.status !== "Complete") {
+        const btn = document.createElement("button");
+        btn.textContent = "Mark Complete";
+        btn.onclick = async function () {
+          try {
+            await updateDoc(doc(db, "orders", orderDoc.id), {
+              status: "Complete"
+            });
+            await window.loadOrders();
+          } catch (error) {
+            alert("Update failed: " + error.message);
+          }
+        };
+        card.appendChild(btn);
+      }
+
+      box.appendChild(card);
+    });
+  } catch (error) {
+    box.textContent = "Error: " + error.message;
+  }
+};
+
+onAuthStateChanged(auth, function (user) {
+  if (user) {
+    window.loadOrders();
+  } else {
+    document.getElementById("adminOrders").innerHTML = "Please login first.";
+  }
+}); window.submitOrder = async function () {
     
   const paymentMethod = document.getElementById("paymentMethod").value;
   const senderName = document.getElementById("senderName").value.trim();
