@@ -474,14 +474,42 @@ onAuthStateChanged(auth, function (user) {
     return;
   }
 
-  const priceMatch = product.innerText.match(/৳\s*([\d,]+)/);
-
-  if (!priceMatch) {
-    alert("Package price not found.");
-    return;
+  
+const packagePrices = {
+  pubg: {
+    "30 UC": 25,
+    "60 UC": 50,
+    "120 UC": 100,
+    "180 UC": 150,
+    "325 UC": 250,
+    "385 UC": 300,
+    "660 UC": 500,
+    "985 UC": 750,
+    "1800 UC": 1300,
+    "3850 UC": 2700,
+    "8100 UC": 5500,
+    "12000 UC": 8000
+  },
+  freefire: {
+    "25 Diamonds": 20,
+    "50 Diamonds": 35,
+    "100 Diamonds": 70,
+    "210 Diamonds": 140,
+    "310 Diamonds": 200,
+    "520 Diamonds": 330,
+    "1060 Diamonds": 650,
+    "2180 Diamonds": 1300,
+    "5600 Diamonds": 3200
   }
+};
 
-  const amount = Number(priceMatch[1].replace(/,/g, ""));
+const amount = packagePrices[window.currentGame]?.[window.currentPackage];
+
+if (typeof amount !== "number") {
+  alert("Invalid package selected.");
+  return;
+}
+
 
   try {
     await addDoc(collection(db, "orders"), {
