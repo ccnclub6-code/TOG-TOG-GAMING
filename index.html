@@ -265,7 +265,26 @@
     <p id="selectedPackage"></p>
     <input id="playerIdInput" type="text" placeholder="Your Player ID" style="width:100%; padding:12px; box-sizing:border-box;">
     <button onclick="confirmPlayerId()">Continue</button>
-    <button onclick="cancelPlayerModal()">Cancel</button>
+    <button onclick="cancelPlayerModal()">Cancel</button><div id="paymentSection" style="display:none;">
+  <h3>Payment Information</h3>
+
+  <select id="paymentMethod">
+    <option value="">Select Payment</option>
+    <option value="bKash">bKash</option>
+    <option value="Nagad">Nagad</option>
+  </select>
+
+  <input id="senderName" type="text"
+    placeholder="Sender Name">
+
+  <input id="senderNumber" type="tel"
+    placeholder="Sender Number">
+
+  <input id="transactionId" type="text"
+    placeholder="Transaction ID">
+
+  <button onclick="submitOrder()">Submit Order</button>
+    </div>
   </div>
 </div>
   <div class="notice" id="support">
@@ -312,10 +331,10 @@ function confirmPlayerId() {
     return;
   }
 
-  alert("Package: " + document.getElementById("selectedPackage").innerText +
-    "\nPlayer ID: " + playerId);
+  window.currentPlayerId = playerId;
+window.currentPackage = document.getElementById("selectedPackage").innerText;
 
-  document.getElementById("playerModal").style.display = "none";
+document.getElementById("paymentSection").style.display = "block";
 }
 
 function cancelPlayerModal() {
@@ -323,7 +342,8 @@ function cancelPlayerModal() {
 }
      
     function selectGame(game) {
-      alert(game + " selected! More features coming soon.");
+  window.currentGame = game;
+  goToTopup();
     }
   </script>
 <script type="module">
@@ -345,6 +365,55 @@ function cancelPlayerModal() {
   // Initialize Firebase
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
+  window.submitOrder = async function () {
+  const paymentMethod = document.getElementById("paymentMethod").value;
+  const senderName = document.getElementById("senderName").value.trim();
+  const senderNumber = document.getElementById("senderNumber").value.trim();
+  const transactionId = document.getElementById("transactionId").value.trim();
+
+  if (!paymentMethod || !senderName || !senderNumber || !transactionId) {
+    alert("Please fill all payment information.");
+    return;
+  }
+
+  const product = Array.from(document.querySelectorAll(".product"))
+    .find(el => (el.getAttribute("onclick") || "")
+      .includes(window.currentPackage));
+
+  if (!product) {
+    alert("Package not found.");
+    return;
+  }
+
+  const priceMatch = product.innerText.match(/৳\s*([\d,]+)/);
+
+  if (!priceMatch) {
+    alert("Package price not found.");
+    return;
+  }
+
+  const amount = Number(priceMatch[1].replace(/,/g, ""));
+
+  try {
+    await addDoc(collection(db, "orders"), {
+      customerName: senderName,
+      game: window.currentGame,
+      playerId: window.currentPlayerId,
+      packageName: window.currentPackage,
+      amount: amount,
+      status: "Pending",
+      createdAt: serverTimestamp(),
+      paymentMethod: paymentMethod,
+      senderName: senderName,
+      senderNumber: senderNumber,
+      transactionId: transactionId
+    });
+
+    alert("Order submitted successfully!");
+  } catch (error) {
+    alert("Order failed: " + error.message);
+  }
+};
 </script>
 </body>
 </html>
